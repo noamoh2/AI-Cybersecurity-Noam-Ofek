@@ -1,0 +1,11 @@
+[project]
+name = "restore-desk"
+version = "1.0.0"
+description = "A two-agent assistant for synthetic backup freshness checks"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "pydantic-ai-slim[openai]==1.107.11",
+    "streamlit==1.68.0",
+    "httpx>=0.28,<1",
+    "pydantic>=2.12,<3",
+]

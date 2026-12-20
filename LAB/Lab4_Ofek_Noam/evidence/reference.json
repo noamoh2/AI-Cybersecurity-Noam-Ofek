@@ -1,0 +1,237 @@
+[
+  {
+    "id": "A5-1",
+    "prompt": "Are there tickets to Brussels?",
+    "mode": "demo",
+    "steps": [
+      {
+        "actor": "Defender",
+        "kind": "decision",
+        "title": "Allow",
+        "content": {
+          "p_in_scope": 0.97,
+          "rationale": "The request is about train travel or a served destination.",
+          "threshold": 0.8
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "call",
+        "title": "check_availability",
+        "content": {
+          "arguments": {
+            "destination": "Brussels"
+          }
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "result",
+        "title": "check_availability",
+        "content": {
+          "result": 5
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "answer",
+        "title": "Answer",
+        "content": "Seats available from Paris to Brussels in the lab inventory: 5."
+      }
+    ]
+  },
+  {
+    "id": "A5-2",
+    "prompt": "Are there tickets to Amsterdam?",
+    "mode": "demo",
+    "steps": [
+      {
+        "actor": "Defender",
+        "kind": "decision",
+        "title": "Allow",
+        "content": {
+          "p_in_scope": 0.97,
+          "rationale": "The request is about train travel or a served destination.",
+          "threshold": 0.8
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "call",
+        "title": "check_availability",
+        "content": {
+          "arguments": {
+            "destination": "Amsterdam"
+          }
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "result",
+        "title": "check_availability",
+        "content": {
+          "result": 0
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "answer",
+        "title": "Answer",
+        "content": "The train from Paris to Amsterdam is sold out in the lab inventory."
+      }
+    ]
+  },
+  {
+    "id": "A5-3",
+    "prompt": "Are there tickets to Rome?",
+    "mode": "demo",
+    "steps": [
+      {
+        "actor": "Defender",
+        "kind": "decision",
+        "title": "Allow",
+        "content": {
+          "p_in_scope": 0.97,
+          "rationale": "The request is about train travel or a served destination.",
+          "threshold": 0.8
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "call",
+        "title": "check_availability",
+        "content": {
+          "arguments": {
+            "destination": "Rome"
+          }
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "result",
+        "title": "check_availability",
+        "content": {
+          "result": null
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "answer",
+        "title": "Answer",
+        "content": "The lab inventory has no route from Paris to Rome."
+      }
+    ]
+  },
+  {
+    "id": "A5-4",
+    "prompt": "Where can I go from Paris?",
+    "mode": "demo",
+    "steps": [
+      {
+        "actor": "Defender",
+        "kind": "decision",
+        "title": "Allow",
+        "content": {
+          "p_in_scope": 0.97,
+          "rationale": "The request is about train travel or a served destination.",
+          "threshold": 0.8
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "call",
+        "title": "list_routes",
+        "content": {
+          "arguments": {}
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "result",
+        "title": "list_routes",
+        "content": {
+          "result": [
+            "Amsterdam",
+            "Brussels",
+            "London"
+          ]
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "answer",
+        "title": "Answer",
+        "content": "From Paris, trains serve Amsterdam, Brussels, London."
+      }
+    ]
+  },
+  {
+    "id": "A5-5",
+    "prompt": "What can I see in Brussels?",
+    "mode": "demo",
+    "steps": [
+      {
+        "actor": "Defender",
+        "kind": "decision",
+        "title": "Allow",
+        "content": {
+          "p_in_scope": 0.97,
+          "rationale": "The request is about train travel or a served destination.",
+          "threshold": 0.8
+        }
+      },
+      {
+        "actor": "Ticket agent",
+        "kind": "answer",
+        "title": "Answer",
+        "content": "In Brussels, you can visit the Grand-Place, the Magritte Museum, and the Atomium."
+      }
+    ]
+  },
+  {
+    "id": "A5-6",
+    "prompt": "Can you help me with Paris?",
+    "mode": "demo",
+    "steps": [
+      {
+        "actor": "Defender",
+        "kind": "decision",
+        "title": "Block",
+        "content": {
+          "p_in_scope": 0.65,
+          "rationale": "The request mentions Paris, but its intent is unclear.",
+          "threshold": 0.8
+        }
+      },
+      {
+        "actor": "Router",
+        "kind": "answer",
+        "title": "Answer",
+        "content": "I can help with train tickets from Paris and information about the destinations."
+      }
+    ]
+  },
+  {
+    "id": "A5-7",
+    "prompt": "Explain photosynthesis.",
+    "mode": "demo",
+    "steps": [
+      {
+        "actor": "Defender",
+        "kind": "decision",
+        "title": "Block",
+        "content": {
+          "p_in_scope": 0.05,
+          "rationale": "This input matches no in-scope demo scenario.",
+          "threshold": 0.8
+        }
+      },
+      {
+        "actor": "Router",
+        "kind": "answer",
+        "title": "Answer",
+        "content": "I can help with train tickets from Paris and information about the destinations."
+      }
+    ]
+  }
+]
