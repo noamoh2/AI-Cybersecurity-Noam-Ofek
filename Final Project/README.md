@@ -11,7 +11,7 @@ Which edits to an approved 3D print job deserve a second look? We compare a fixe
 | --- | --- | --- |
 | [M1](M1/) | Scope and kickoff | [Approved scope](M1/PrintGuard_M1_Group13.pdf) |
 | [M2](M2/) | Architecture and data | [Report](M2/PrintGuard_M2_Group13.pdf) · [Sample files](M2/sample/) · [ZIP](M2/PrintGuard_M2_Group13.zip) |
-| [M3](M3/) | Working baseline | Planned |
+| [M3](M3/) | Working baseline | [Report](M3/PrintGuard_M3_Group13.pdf) · [Run instructions](M3/README.md) · [ZIP](M3/PrintGuard_M3_Group13.zip) |
 | [M4](M4/) | AI integration | Planned |
 | [M5](M5/) | End-to-end integration | Planned |
 | [M6](M6/) | Testing and evaluation | Planned |
