@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrintGuard AI · Baseline review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f7;color:#153345;font:15px/1.45 system-ui,sans-serif}
+header{background:#102d40;color:white}header>div,main{max-width:1150px;margin:auto;padding:0 28px}
+header>div,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{height:66px}header b{font-size:21px;letter-spacing:-.6px}header span{font:12px monospace;color:#b5dcd5}
+h1{font:normal 34px Georgia,serif;margin:0}h2{font-size:19px;margin:0}p{margin:6px 0;color:#526875}
+main{padding-top:32px;padding-bottom:40px}select,input{font:inherit;padding:8px 10px;border-radius:6px;border:1px solid #b5c9cf;background:white;color:inherit;min-width:0}
+input{width:148px}label{display:flex;gap:8px;align-items:center;color:#425965}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);margin:21px 0;gap:1px;background:#d6e2e5;border:1px solid #d6e2e5;border-radius:10px;overflow:hidden}
+.stats div{background:white;padding:16px 20px;color:#46616b;font-size:13px}.stats b{display:block;color:#0b615f;font-size:26px;font-weight:600}
+.panel{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}section{background:white;border:1px solid #d9e4e6;border-radius:10px;min-width:0;overflow:hidden}
+section>.flex,article{padding:20px}section>.flex{gap:8px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th{color:#506976;background:#f3f7f7;position:sticky;top:0;font-size:12px;font-weight:600}td,th{padding:11px 16px;border-bottom:1px solid #e7edef}
+tr[data-id]{cursor:pointer}tr[data-id]:hover,tr.chosen{background:#e6f5f1}tr.chosen td:first-child{box-shadow:3px 0 #008276 inset}
+.list{max-height:440px;overflow:auto}button{border:0;color:#006b66;background:none;font:600 14px monospace;cursor:pointer;padding:0}
+small{color:#59717b;display:block;padding:13px 18px;font-size:13px}
+em{display:inline-block;border-radius:5px;font:600 12px system-ui;background:#e0f4ef;color:#09645a;padding:4px 8px}
+.REVIEW{background:#fff0de;color:#904813}.REFER{background:#f1eafa;color:#704599}
+strong{font-weight:600}article h2{font:normal 24px monospace}article h3{font-size:16px;margin:18px 0 5px}
+ol{list-style:none;padding:0;margin:0}li{padding:10px 0;display:flex;gap:15px;border-top:1px solid #e5ebef;font-size:14px}
+li b{min-width:51px;color:#09645a;font-weight:600}code{font-size:12px;color:#526875;display:block;margin-top:3px}
+aside{padding:14px;background:#f2f6f8;border-radius:6px;margin-top:15px;color:#335169;font-size:14px}
+footer{font-size:13px;color:#506976;margin-top:20px}.note{color:#08635b;font-weight:600;font-size:12px;letter-spacing:1px;margin-bottom:6px}
+@media(max-width:850px){.panel{grid-template-columns:1fr}.list{max-height:260px}.stats{grid-template-columns:repeat(2,1fr)}main{padding:18px 12px}td,th{padding:9px}h1{font-size:28px}header span{font-size:10px}.stats div{padding:9px 16px}header>div{padding:0 12px}}
+</style>
+<header><div><b>PrintGuard AI</b><span>GROUP 13 &nbsp; / &nbsp; M3 BASELINE</span></div></header>
+<main>
+<div class="flex"><div><div class="note">OFFLINE REPLAY</div><h1>Print queue review</h1></div>
+<label>Dataset <select id="set"><option>Examples</option><option>Validation</option><option>Challenge</option></select></label></div>
+<p id="intro">Run python run.py and open output/review.html to load the example jobs.</p>
+<div class="stats" id="stats"></div>
+<div class="panel">
+<section><div class="flex"><h2>Jobs</h2><input aria-label="Find job" id="query" placeholder="Find job ID">
+<select id="filter" aria-label="Filter decisions"><option value="">All jobs</option><option value="REVIEW">Review</option><option value="NO_ALERT">No alert</option><option value="REFER">Refer</option><option value="FP">False alarms</option><option value="FN">Missed edits</option></select></div>
+<div class="list"><table><thead><tr><th>Job</th><th>Decision</th><th>Offline check</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small id="count" aria-live="polite"></small></section>
+<section><article id="detail" aria-live="polite"></article></section>
+</div>
+<footer>Each review request needs an operator decision. The replay uses synthetic logs and cannot control a printer. Offline checks use separate labels after the rule has run.</footer>
+</main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id), pct=x=>x==null?'N/A':(100*x).toFixed(2)+'%';
+const names={TP:'Correct alert',FP:'False alarm',TN:'Correct pass',FN:'Missed edit',refer_pos:'Unscored',refer_neg:'Unscored'};
+const decision={REVIEW:'Review',REFER:'Refer',NO_ALERT:'No alert'};
+const badge=r=>'<em class="'+r.decision+'">'+decision[r.decision]+'</em>';
+const intro={Examples:'Eight examples from M2. Select a job to inspect the events behind the decision.',Validation:'Seed 13. The fixed rule sees 400 validation jobs. The final test set stays reserved.',Challenge:'Shift changes and incomplete logs. Technical referrals count as misses in end-to-end recall.'};
+let records,events,stats,outcomes,visible;
+function show(id){
+ const row=visible.find(r=>r.job_id===id);
+ document.querySelectorAll('tr[data-id]').forEach(tr=>tr.classList.toggle('chosen',tr.dataset.id===id));
+ if(!row){el('detail').textContent='No matching job. Clear the search or change the filter.';return}
+ const timeline=events[id].map(e=>{
+ let label={approve:'Approved',edit:'Edited',link_ticket:'Ticket '+e.ticket_id+' linked to',queue:'Queued'}[e.kind];
+ let settings=e.infill_pct?' · '+e.infill_pct+'% fill · '+e.temp_c+' °C':'';
+ return '<li><b>'+e.observed_min+' min</b><div>'+label+' v'+e.version+settings+'<code>'+e.event_id+' / '+e.role+'</code></div></li>'}).join('');
+ let msg={REVIEW:'Verify the change with the design owner.',REFER:'Request complete records before scoring.',NO_ALERT:'The rule found no reason to request review.'}[row.decision];
+ el('detail').innerHTML='<div class="flex"><h2>'+id+'</h2>'+badge(row)+'</div><h3>Decision</h3><p>'+row.reason[0].toUpperCase()+row.reason.slice(1)+'. '+msg+'</p><h3>Visible events</h3><ol>'+timeline+'</ol><aside><strong>Offline check · '+names[outcomes[id]]+'</strong><br>Owner authorization was '+(['TP','FN','refer_pos'].includes(outcomes[id])?'absent.':'present.')+'</aside>';
+}
+function render(first){
+ let q=el('query').value.trim().toLowerCase(),f=el('filter').value;
+ visible=records.filter(r=>r.job_id.toLowerCase().includes(q)&&(!f||r.decision===f||outcomes[r.job_id]===f));
+ el('rows').innerHTML=visible.map(r=>'<tr data-id="'+r.job_id+'"><td><button>'+r.job_id+'</button></td><td>'+badge(r)+'</td><td>'+names[outcomes[r.job_id]]+'</td></tr>').join('');
+ el('count').textContent=visible.length+' of '+records.length+' jobs shown';
+ document.querySelector('.list').scrollTop=0;
+ show(first||visible[0]?.job_id);
+}
+function load(){
+ const name=el('set').value;
+ [records,events,stats,outcomes]=data[name];el('intro').textContent=intro[name];
+ const indicators=[['Jobs',stats.jobs],['Rule alerts',stats.TP+stats.FP],['Referrals',stats.refer_pos+stats.refer_neg],['Precision',pct(stats.precision)],['End-to-end recall',pct(stats.end_to_end_recall)]];
+ el('stats').innerHTML=indicators.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
+ el('query').value='';el('filter').value='';render(name==='Examples'?'J073':null);
+}
+el('rows').onclick=e=>{const row=e.target.closest('tr');if(row)show(row.dataset.id)};
+el('query').oninput=()=>render();el('filter').onchange=()=>render();el('set').onchange=load;
+if(data)load();
+</script></html>

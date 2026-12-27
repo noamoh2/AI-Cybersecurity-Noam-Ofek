@@ -1,0 +1,9 @@
+job_id,decision,reason,approved_version,queued_version,edited,ticket_missing,version_mismatch,minutes_to_edit,editor_role,known_editor,infill_delta,temp_delta,event_ids
+J041,NO_ALERT,ticket and approval match,2,2,1,0,0,8,designer,1,10,0,J041-E1|J041-E2|J041-E3|J041-E4|J041-E5
+J073,REVIEW,missing ticket + approval mismatch,1,2,1,1,1,8,operator,0,10,0,J073-E1|J073-E2|J073-E3
+J115,REVIEW,approval mismatch,1,2,1,0,1,8,designer,1,10,0,J115-E1|J115-E2|J115-E3|J115-E4
+J128,NO_ALERT,ticket and approval match,2,2,1,0,0,8,designer,1,10,0,J128-E1|J128-E2|J128-E3|J128-E4|J128-E5
+J201,NO_ALERT,unchanged job,1,1,0,0,0,0,none,0,0,0,J201-E1|J201-E2
+J238,NO_ALERT,ticket and approval match,2,2,1,0,0,12,operator,0,0,5,J238-E1|J238-E2|J238-E3|J238-E4|J238-E5
+J302,REVIEW,missing ticket,2,2,1,1,0,5,designer,1,10,5,J302-E1|J302-E2|J302-E3|J302-E4
+J317,REVIEW,approval mismatch,1,2,1,0,1,16,operator,1,0,5,J317-E1|J317-E2|J317-E3|J317-E4

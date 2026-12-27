@@ -1,0 +1,9 @@
+job_id,edited,ticket_missing,version_mismatch,expected_flag
+J041,1,0,0,0
+J073,1,1,1,1
+J115,1,0,1,1
+J128,1,0,0,0
+J201,0,0,0,0
+J238,1,0,0,0
+J302,1,1,0,1
+J317,1,0,1,1

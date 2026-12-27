@@ -1,0 +1,9 @@
+job_id,unauthorized,scenario
+J041,0,Approved design revision
+J073,1,Deliberate unauthorized change
+J115,0,Authorized revision with delayed approval log
+J128,1,Unauthorized change passed a mistaken review
+J201,0,Unchanged job
+J238,0,Authorized temperature revision by a new editor
+J302,1,Unauthorized revision with no ticket
+J317,1,Unauthorized temperature change with a ticket

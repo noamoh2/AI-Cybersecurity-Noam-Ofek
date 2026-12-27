@@ -1,0 +1,53 @@
+{
+  "Challenge": {
+    "FN": 9,
+    "FP": 38,
+    "TN": 52,
+    "TP": 81,
+    "accuracy": 0.738889,
+    "coverage": 0.9,
+    "end_to_end_recall": 0.81,
+    "f1": 0.77512,
+    "fpr": 0.422222,
+    "jobs": 200,
+    "precision": 0.680672,
+    "recall": 0.9,
+    "refer_neg": 10,
+    "refer_pos": 10,
+    "review_requests": 139
+  },
+  "Examples": {
+    "FN": 1,
+    "FP": 1,
+    "TN": 3,
+    "TP": 3,
+    "accuracy": 0.75,
+    "coverage": 1.0,
+    "end_to_end_recall": 0.75,
+    "f1": 0.75,
+    "fpr": 0.25,
+    "jobs": 8,
+    "precision": 0.75,
+    "recall": 0.75,
+    "refer_neg": 0,
+    "refer_pos": 0,
+    "review_requests": 4
+  },
+  "Validation": {
+    "FN": 3,
+    "FP": 68,
+    "TN": 252,
+    "TP": 77,
+    "accuracy": 0.8225,
+    "coverage": 1.0,
+    "end_to_end_recall": 0.9625,
+    "f1": 0.684444,
+    "fpr": 0.2125,
+    "jobs": 400,
+    "precision": 0.531034,
+    "recall": 0.9625,
+    "refer_neg": 0,
+    "refer_pos": 0,
+    "review_requests": 145
+  }
+}
