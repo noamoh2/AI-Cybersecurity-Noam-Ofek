@@ -3,7 +3,18 @@
 **Architecture and data**  
 Ofek Valdman and Noam Ohana | Group 13 | HIT
 
-Open [the report](PrintGuard_M2_Group13.pdf) first. Page 2 shows the architecture, page 3 defines the data, page 4 describes the threat model, and pages 5 and 6 cover evaluation and reproducibility.
+Open [the report](PrintGuard_M2_Group13.pdf) first. Page 2 shows the architecture, page 3 defines the data, page 4 describes the threat model, and pages 5 and 6 cover evaluation and reproducibility. Pages 7 and 8 explain what can be inferred at the queue and how we will compare the two detectors.
+
+## From design to evidence
+
+| Question | M2 design | Where to verify in M3 |
+| --- | --- | --- |
+| Who authorized the edit? | Pages 1, 3 and 4 separate owner intent from the approval log. | Compare J041 with J128 and J115 with J073 in the example viewer. |
+| Which assets could be affected? | Pages 2, 4 and 7 cover the saved settings, approval trail and release authority. | Each decision links to the exact events visible at queue time. |
+| How does a legitimate exception look? | Pages 3 and 8 include unusual revisions, delayed records and shift handovers. | Page 3 of the M3 report counts false alerts on large authorized edits and handovers. |
+| Does learning improve detection? | Pages 5 and 8 specify a fixed rule, validation-only selection and a single final comparison. | See the separate pilot on M3 page 4 and the per-job comparison in pilot_pairs.csv. |
+| What supports an alert? | Pages 6 and 8 specify traceability, uncertainty and a simulation-only human decision. | Inspect the rule frequency and interval in PrintGuard_Review.html or the signed model terms in pilot_pairs.csv. |
+| Can we identify a technique? | Page 7 compares Enterprise T1565.001 with ICS T0836 and T0831. | The default mapping is unassigned. A log gap alone cannot establish deliberate manipulation or a device instruction. |
 
 ## Replay the sample
 
@@ -51,9 +62,13 @@ Generate new data for the experiment. Keep these illustrative jobs out of every 
 
 For each valid job, compute the following eight inputs from the snapshot. Use the presence of a post-approval edit, missing ticket for an edited version, version mismatch, minutes from initial approval to latest edit, editor role, prior project activity, absolute change in infill in percentage points and absolute change in temperature in degrees Celsius. Use zero for elapsed time and prior activity and the role 'none' for unchanged jobs. Calculate changes from the initial approved version. Encode role as one-hot and standardize continuous inputs using training data only.
 
+For the exploratory M3 comparison, allocate 40 **additional** projects to a 400-job pilot with the validation mix. The pilot and the separate 200-job challenge are outside the 2,000 core jobs. Keep the pilot out of training and threshold selection. The M3 pilot uses only seed 13. Treat it as development evidence, since its results can inform later design choices.
+
+For a candidate threshold, flag scores greater than or equal to it. Minimize false positives subject to at least 90% recall and at least the rule's true-positive count on the same scorable jobs. Break ties by higher recall, then higher cutoff. Reject infeasible selections. The separate relative improvement target permits at most floor(0.8 × baseline FP) false alerts. Review workload includes referrals, so always report coverage and end-to-end recall too.
+
 Keep the test labels sealed until the model and validation cutoff are fixed. Calculate the relative reduction in false alerts as (FP_rule - FP_model) / FP_rule when FP_rule is positive. Report the underlying counts even if the target is missed. For a zero denominator report the relative change as undefined. Each repeated seed gets a fresh, disjoint project split and the same selection procedure. Report all five runs, with seed 13 as the primary result. The separate challenge set will use the frozen primary model.
 
-For reproducibility, retain the configuration, file checksums, dependency versions, project split manifest and event-level audit trail with the experiment. During review, keep technical referrals for invalid data separate from detector alerts. A human reviewer decides whether a case requires follow-up.
+For reproducibility, retain the configuration, file checksums, dependency versions, project split manifest and event-level audit trail with the experiment. During review, keep technical referrals for invalid data separate from detector alerts. Only a human can approve, stop or defer a simulated job. Save the rationale, time and evidence references separately. The prototype has no printer interface.
 
 ## Initial generator settings
 
