@@ -99,7 +99,10 @@ class ReplayTests(unittest.TestCase):
             for name in ['events.csv','jobs.csv']:
                 (dest/name).write_bytes((ROOT/name).read_bytes())
             rows = replay(dest, dest/'out')[0]
-            self.assertEqual(rows, predict(self.jobs, self.events)[0])
+            for record, original in zip(rows,predict(self.jobs, self.events)[0]):
+                self.assertEqual({k: record[k] for k in original},original)
+                self.assertIsNone(record['rate'])
+                self.assertEqual(record['authority'],'operator only')
             self.assertFalse((dest/'out/metrics.json').exists())
 
     def test_zero_denominator(self):

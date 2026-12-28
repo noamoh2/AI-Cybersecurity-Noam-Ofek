@@ -152,6 +152,7 @@ def predict(jobs, events):
 def evaluate(rows, labels):
     """Separate offline scoring. A referral is unscored and counts as a miss in end-to-end recall."""
     truth = {e['job_id']: e['unauthorized'] for e in labels}
+    require(len({r['job_id'] for r in rows}) == len(rows), 'duplicate prediction ID')
     require(len(truth) == len(labels) == len(rows) and set(truth) == {r['job_id'] for r in rows}
             and set(truth.values()) <= {'0', '1'}, 'invalid truth labels or mismatched IDs')
     counts = dict.fromkeys(['TP', 'FP', 'TN', 'FN', 'refer_pos', 'refer_neg'], 0)

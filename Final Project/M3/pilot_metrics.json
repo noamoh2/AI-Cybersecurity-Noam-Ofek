@@ -1,0 +1,194 @@
+{
+  "challenge": {
+    "added": 0,
+    "avoided": 0,
+    "brier": 0.281482,
+    "fp_reduction": 0.0,
+    "lost": 1,
+    "model": {
+      "FN": 10,
+      "FP": 38,
+      "TN": 52,
+      "TP": 80,
+      "accuracy": 0.733333,
+      "coverage": 0.9,
+      "end_to_end_recall": 0.8,
+      "f1": 0.769231,
+      "fpr": 0.422222,
+      "jobs": 200,
+      "precision": 0.677966,
+      "recall": 0.888889,
+      "refer_neg": 10,
+      "refer_pos": 10,
+      "review_requests": 138
+    },
+    "rank_model": {
+      "average_precision": 0.670583,
+      "budget": 18,
+      "hits": 13
+    },
+    "rank_rule": {
+      "average_precision": 0.768834,
+      "budget": 18,
+      "hits": 14
+    },
+    "recovered": 0,
+    "rule": {
+      "FN": 9,
+      "FP": 38,
+      "TN": 52,
+      "TP": 81,
+      "accuracy": 0.738889,
+      "coverage": 0.9,
+      "end_to_end_recall": 0.81,
+      "f1": 0.77512,
+      "fpr": 0.422222,
+      "jobs": 200,
+      "precision": 0.680672,
+      "recall": 0.9,
+      "refer_neg": 10,
+      "refer_pos": 10,
+      "review_requests": 139
+    },
+    "unseen_model": {
+      "FN": 4,
+      "FP": 29,
+      "TN": 29,
+      "TP": 54
+    },
+    "unseen_rule": {
+      "FN": 3,
+      "FP": 29,
+      "TN": 29,
+      "TP": 55
+    }
+  },
+  "pilot": {
+    "added": 0,
+    "avoided": 0,
+    "brier": 0.064959,
+    "fp_reduction": 0.0,
+    "lost": 0,
+    "model": {
+      "FN": 7,
+      "FP": 55,
+      "TN": 265,
+      "TP": 73,
+      "accuracy": 0.845,
+      "coverage": 1.0,
+      "end_to_end_recall": 0.9125,
+      "f1": 0.701923,
+      "fpr": 0.171875,
+      "jobs": 400,
+      "precision": 0.570312,
+      "recall": 0.9125,
+      "refer_neg": 0,
+      "refer_pos": 0,
+      "review_requests": 128
+    },
+    "rank_model": {
+      "average_precision": 0.83183,
+      "budget": 40,
+      "hits": 35
+    },
+    "rank_rule": {
+      "average_precision": 0.677239,
+      "budget": 40,
+      "hits": 35
+    },
+    "recovered": 0,
+    "rule": {
+      "FN": 7,
+      "FP": 55,
+      "TN": 265,
+      "TP": 73,
+      "accuracy": 0.845,
+      "coverage": 1.0,
+      "end_to_end_recall": 0.9125,
+      "f1": 0.701923,
+      "fpr": 0.171875,
+      "jobs": 400,
+      "precision": 0.570312,
+      "recall": 0.9125,
+      "refer_neg": 0,
+      "refer_pos": 0,
+      "review_requests": 128
+    },
+    "unseen_model": {
+      "FN": 3,
+      "FP": 29,
+      "TN": 30,
+      "TP": 49
+    },
+    "unseen_rule": {
+      "FN": 3,
+      "FP": 29,
+      "TN": 30,
+      "TP": 49
+    }
+  },
+  "validation": {
+    "added": 0,
+    "avoided": 0,
+    "brier": 0.062524,
+    "fp_reduction": 0.0,
+    "lost": 0,
+    "model": {
+      "FN": 3,
+      "FP": 68,
+      "TN": 252,
+      "TP": 77,
+      "accuracy": 0.8225,
+      "coverage": 1.0,
+      "end_to_end_recall": 0.9625,
+      "f1": 0.684444,
+      "fpr": 0.2125,
+      "jobs": 400,
+      "precision": 0.531034,
+      "recall": 0.9625,
+      "refer_neg": 0,
+      "refer_pos": 0,
+      "review_requests": 145
+    },
+    "rank_model": {
+      "average_precision": 0.857365,
+      "budget": 40,
+      "hits": 37
+    },
+    "rank_rule": {
+      "average_precision": 0.696141,
+      "budget": 40,
+      "hits": 36
+    },
+    "recovered": 0,
+    "rule": {
+      "FN": 3,
+      "FP": 68,
+      "TN": 252,
+      "TP": 77,
+      "accuracy": 0.8225,
+      "coverage": 1.0,
+      "end_to_end_recall": 0.9625,
+      "f1": 0.684444,
+      "fpr": 0.2125,
+      "jobs": 400,
+      "precision": 0.531034,
+      "recall": 0.9625,
+      "refer_neg": 0,
+      "refer_pos": 0,
+      "review_requests": 145
+    },
+    "unseen_model": {
+      "FN": 0,
+      "FP": 39,
+      "TN": 38,
+      "TP": 59
+    },
+    "unseen_rule": {
+      "FN": 0,
+      "FP": 39,
+      "TN": 38,
+      "TP": 59
+    }
+  }
+}

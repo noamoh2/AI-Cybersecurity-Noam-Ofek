@@ -1,12 +1,12 @@
 """M2 simulation design. Each split uses a separate deterministic random stream."""
 from random import Random
 
-PARTITIONS = {'train': ('R', 120), 'validation': ('V', 40), 'test': ('T', 40), 'challenge': ('C', 20)}
+PARTITIONS = {'train': ('R', 120), 'validation': ('V', 40), 'test': ('T', 40), 'challenge': ('C', 20), 'pilot': ('P', 40)}
 
 
 def plan(seed):
     return [dict(project_id=f'{prefix}{seed}P{i:03}', partition=split, jobs=10)
-            for split, (prefix, n) in PARTITIONS.items() for i in range(n)]
+            for split, (prefix, n) in PARTITIONS.items() if split != 'pilot' for i in range(n)]
 
 
 def generate(split, seed=13):
